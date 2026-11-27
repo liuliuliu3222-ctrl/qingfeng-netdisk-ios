@@ -138,8 +138,6 @@ enum MD3 {
     static var onPrimaryContainer: Color { ThemeStore.shared.current.onPrimaryContainer }
 
     static let surface = Color.adaptive(light: 0xFFFFFF, dark: 0x121715)
-
-    static let surface = Color.adaptive(light: 0xFFFFFF, dark: 0x121715)
     static let surfaceContainerLowest = Color.adaptive(light: 0xFFFFFF, dark: 0x0D1210)
     static let surfaceContainerLow = Color.adaptive(light: 0xF7F9F8, dark: 0x181F1C)
     static let surfaceContainer = Color.adaptive(light: 0xF2F5F3, dark: 0x1D2621)
