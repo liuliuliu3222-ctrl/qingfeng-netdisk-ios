@@ -5,6 +5,7 @@ import UIKit
 struct QingFengApp: App {
 
     @StateObject private var session = SessionStore()
+    @ObservedObject private var theme = ThemeStore.shared
 
     init() {
         // 全局隐藏滚动条：SwiftUI ScrollView / 系统 List  underlying 的 UIScrollView
@@ -23,6 +24,8 @@ struct QingFengApp: App {
                 .environmentObject(session)
                 .environmentObject(TransferStore.shared)
                 .tint(MD3.primary)
+                // 主题切换时整棵视图树重建，所有 MD3 主色槽位即时重新求值。
+                .id(theme.revision)
         }
     }
 }
@@ -56,7 +59,8 @@ struct MainTabView: View {
 
     @EnvironmentObject private var session: SessionStore
 
-    @State private var selection = 0
+    // 记住当前 Tab：主题切换会触发整树重建，用 AppStorage 保持用户所在页面不跳回首页。
+    @AppStorage("main.selectedTab") private var selection = 0
 
     var body: some View {
         TabView(selection: $selection) {

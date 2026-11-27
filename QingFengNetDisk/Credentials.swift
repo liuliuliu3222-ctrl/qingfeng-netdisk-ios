@@ -54,9 +54,9 @@ enum AppSettings {
     }
 
     /// 原 APK 内置的默认服务器，可在设置页修改
-    static let defaultServer = "https://a131653141fe81eec.app.workbuddy.host"
+    static let defaultServer = "https://ae6c69808fa02390c.app.workbuddy.host"
     /// 原 APK 内置的默认分享码
-    static let defaultSharecode = "AOMNHSOF2D"
+    static let defaultSharecode = "ZUZIGVU7A2"
 
     private static let store = UserDefaults.standard
     private static let tokenAccount = "auth.token"

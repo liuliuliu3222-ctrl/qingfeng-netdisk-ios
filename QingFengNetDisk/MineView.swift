@@ -10,6 +10,7 @@ struct MineView: View {
 
     @State private var showSettings = false
     @State private var showTrash = false
+    @State private var showTheme = false
     @State private var showLogoutConfirm = false
     @State private var showAccountSwitch = false
     @State private var avatarImage: UIImage?
@@ -44,6 +45,9 @@ struct MineView: View {
         }
         .sheet(isPresented: $showTrash) {
             TrashView()
+        }
+        .sheet(isPresented: $showTheme) {
+            ThemeView()
         }
         // 退出登录确认：系统原生居中弹窗（与设置页退出登录一致）
         .alert("退出登录", isPresented: $showLogoutConfirm) {
@@ -216,6 +220,8 @@ struct MineView: View {
                 MDRow(icon: "folder", title: "全部文件") { switchToFiles() }
                 Divider().overlay(MD3.outlineVariant)
                 MDRow(icon: "trash", title: "回收站") { showTrash = true }
+                Divider().overlay(MD3.outlineVariant)
+                MDRow(icon: "paintbrush", title: "主题") { showTheme = true }
                 Divider().overlay(MD3.outlineVariant)
                 MDRow(icon: "gearshape", title: "设置") { showSettings = true }
             }

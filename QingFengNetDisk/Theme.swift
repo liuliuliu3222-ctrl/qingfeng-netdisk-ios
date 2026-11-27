@@ -18,14 +18,126 @@ extension Color {
     }
 }
 
+// MARK: - 主题系统：全局主色调（本地持久保存，实时生效）
+//
+// 6 套浅色系主题，统一只替换 MD3 的四个主色槽位（primary / onPrimary /
+// primaryContainer / onPrimaryContainer）。其余语义色（surface/background/error…）
+// 与页面布局、文字样式、图标形状全部保持不变。切换主题时 ThemeStore 发布
+// revision，AppEntry 用 .id(revision) 触发整棵视图树重建，所有主色位置即时刷新。
+
+enum AppTheme: String, CaseIterable, Identifiable {
+    case bluePurple   // 浅蓝紫（默认）
+    case clearGreen   // 浅清绿（原有软件主色）
+    case skyBlue      // 浅天蓝
+    case softPink     // 浅柔粉
+    case warmYellow   // 浅暖黄
+    case grayPurple   // 浅灰紫
+
+    var id: String { rawValue }
+
+    /// 主题展示名
+    var name: String {
+        switch self {
+        case .bluePurple: return "浅蓝紫"
+        case .clearGreen: return "浅清绿"
+        case .skyBlue:    return "浅天蓝"
+        case .softPink:   return "浅柔粉"
+        case .warmYellow: return "浅暖黄"
+        case .grayPurple: return "浅灰紫"
+        }
+    }
+
+    /// 选择页圆形色块（取该主题主色的浅色值）
+    var swatch: Color {
+        switch self {
+        case .bluePurple: return Color(hex: 0x6C63B8)
+        case .clearGreen: return Color(hex: 0x2FAE7A)
+        case .skyBlue:    return Color(hex: 0x3A9BD8)
+        case .softPink:   return Color(hex: 0xE07EA6)
+        case .warmYellow: return Color(hex: 0xE0A93C)
+        case .grayPurple: return Color(hex: 0x8E7BA6)
+        }
+    }
+
+    /// 该主题的四个主色槽位（浅/深两套，跟随系统外观自动适配）
+    var primary: Color {
+        switch self {
+        case .bluePurple: return Color.adaptive(light: 0x6C63B8, dark: 0xB4A9E8)
+        case .clearGreen: return Color.adaptive(light: 0x2FAE7A, dark: 0x6FD9AC)
+        case .skyBlue:    return Color.adaptive(light: 0x3A9BD8, dark: 0x8FD2F5)
+        case .softPink:   return Color.adaptive(light: 0xE07EA6, dark: 0xF4B4CD)
+        case .warmYellow: return Color.adaptive(light: 0xC99427, dark: 0xE9C46A)
+        case .grayPurple: return Color.adaptive(light: 0x8E7BA6, dark: 0xC6B6DE)
+        }
+    }
+
+    var onPrimary: Color {
+        switch self {
+        case .bluePurple: return Color.adaptive(light: 0xFFFFFF, dark: 0x241E46)
+        case .clearGreen: return Color.adaptive(light: 0xFFFFFF, dark: 0x00382A)
+        case .skyBlue:    return Color.adaptive(light: 0xFFFFFF, dark: 0x082E42)
+        case .softPink:   return Color.adaptive(light: 0xFFFFFF, dark: 0x48122A)
+        case .warmYellow: return Color.adaptive(light: 0xFFFFFF, dark: 0x3A2B04)
+        case .grayPurple: return Color.adaptive(light: 0xFFFFFF, dark: 0x2A2036)
+        }
+    }
+
+    var primaryContainer: Color {
+        switch self {
+        case .bluePurple: return Color.adaptive(light: 0xECE9FA, dark: 0x342C5C)
+        case .clearGreen: return Color.adaptive(light: 0xE6F5EE, dark: 0x0F3D2E)
+        case .skyBlue:    return Color.adaptive(light: 0xE5F3FC, dark: 0x10384F)
+        case .softPink:   return Color.adaptive(light: 0xFCEAF1, dark: 0x571B36)
+        case .warmYellow: return Color.adaptive(light: 0xFBF1DB, dark: 0x4B3A0B)
+        case .grayPurple: return Color.adaptive(light: 0xF0ECF5, dark: 0x3B2F46)
+        }
+    }
+
+    var onPrimaryContainer: Color {
+        switch self {
+        case .bluePurple: return Color.adaptive(light: 0x302662, dark: 0xDCD5FF)
+        case .clearGreen: return Color.adaptive(light: 0x0F3D2E, dark: 0xD5F4E6)
+        case .skyBlue:    return Color.adaptive(light: 0x0E3E5C, dark: 0xD4EAFB)
+        case .softPink:   return Color.adaptive(light: 0x5C1B39, dark: 0xFBD9E7)
+        case .warmYellow: return Color.adaptive(light: 0x4A3506, dark: 0xF7E5B2)
+        case .grayPurple: return Color.adaptive(light: 0x3A2A45, dark: 0xE5DAED)
+        }
+    }
+}
+
+/// 主题状态单例：当前主题本地持久保存，切换时发布 revision 供根视图重建。
+final class ThemeStore: ObservableObject {
+    static let shared = ThemeStore()
+
+    private static let themeKey = "app.theme.v1"
+    @Published private(set) var current: AppTheme
+    @Published private(set) var revision: Int = 0
+
+    private init() {
+        let saved = UserDefaults.standard.string(forKey: ThemeStore.themeKey) ?? ""
+        current = AppTheme(rawValue: saved) ?? .bluePurple
+    }
+
+    /// 选择主题：即时生效 + 本地持久保存 + 发布刷新信号
+    func select(_ theme: AppTheme) {
+        guard current != theme else { return }
+        current = theme
+        UserDefaults.standard.set(theme.rawValue, forKey: ThemeStore.themeKey)
+        revision += 1
+    }
+}
+
 // MARK: - Material Design 3 语义色板
 // 取自原 APK res/values/colors.xml，并补充暗色映射
 
 enum MD3 {
-    static let primary = Color.adaptive(light: 0x2FAE7A, dark: 0x6FD9AC)
-    static let onPrimary = Color.adaptive(light: 0xFFFFFF, dark: 0x00382A)
-    static let primaryContainer = Color.adaptive(light: 0xE6F5EE, dark: 0x0F3D2E)
-    static let onPrimaryContainer = Color.adaptive(light: 0x0F3D2E, dark: 0xD5F4E6)
+    // 四个主色槽位动态读取当前主题；其余语义色保持固定，不随主题变化。
+    static var primary: Color { ThemeStore.shared.current.primary }
+    static var onPrimary: Color { ThemeStore.shared.current.onPrimary }
+    static var primaryContainer: Color { ThemeStore.shared.current.primaryContainer }
+    static var onPrimaryContainer: Color { ThemeStore.shared.current.onPrimaryContainer }
+
+    static let surface = Color.adaptive(light: 0xFFFFFF, dark: 0x121715)
 
     static let surface = Color.adaptive(light: 0xFFFFFF, dark: 0x121715)
     static let surfaceContainerLowest = Color.adaptive(light: 0xFFFFFF, dark: 0x0D1210)
@@ -44,7 +156,7 @@ enum MD3 {
     static let errorContainer = Color.adaptive(light: 0xFDE7E3, dark: 0x5C1B12)
     static let onErrorContainer = Color.adaptive(light: 0x7A1C0E, dark: 0xFFDAD3)
 
-    static let success = Color.adaptive(light: 0x2FAE7A, dark: 0x6FD9AC)
+    static var success: Color { primary }
 
     /// 等级标签「背景色」统一映射：文字颜色全部保持 MD3.onPrimaryContainer 不变，仅背景按等级区分。
     /// 首页存储卡片与「我的」页个人卡片共用本映射，保证两处底色完全一致。
