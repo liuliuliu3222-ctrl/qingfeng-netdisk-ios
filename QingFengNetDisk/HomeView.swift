@@ -92,7 +92,7 @@ struct HomeView: View {
                         .foregroundStyle(MD3.onPrimaryContainer)
                         .padding(.horizontal, 9)
                         .padding(.vertical, 4)
-                        .background(MD3.primaryContainer)
+                        .background(MD3.tierBadgeBackground(session.me.tierName))
                         .clipShape(Capsule())
                 }
 

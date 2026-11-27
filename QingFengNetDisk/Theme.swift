@@ -46,6 +46,21 @@ enum MD3 {
 
     static let success = Color.adaptive(light: 0x2FAE7A, dark: 0x6FD9AC)
 
+    /// 等级标签「背景色」统一映射：文字颜色全部保持 MD3.onPrimaryContainer 不变，仅背景按等级区分。
+    /// 首页存储卡片与「我的」页个人卡片共用本映射，保证两处底色完全一致。
+    /// - 普通会员及其它：保持原有 primaryContainer 底色
+    /// - 白银会员：浅银灰 / 黄金会员：浅金黄 / 管理员：浅紫 / 已封停：浅红 / 未授权：浅灰
+    static func tierBadgeBackground(_ name: String) -> Color {
+        if name.contains("管理员") { return Color.adaptive(light: 0xEDE7FA, dark: 0x3D2F5C) } // 浅紫
+        if name.contains("封停")   { return errorContainer }                                   // 浅红
+        if name.contains("未授权") { return Color.adaptive(light: 0xECECEE, dark: 0x333337) } // 浅灰
+        if name.contains("黄金")   { return Color.adaptive(light: 0xFFF2C2, dark: 0x5A4A16) } // 浅金黄
+        if name.contains("白银") || name.contains("银") {
+            return Color.adaptive(light: 0xE7EAED, dark: 0x3A4045)                             // 浅银灰
+        }
+        return primaryContainer                                                                 // 普通会员：原底色
+    }
+
     // 圆角与间距，遵循 MD3 shape scale
     static let radiusSmall: CGFloat = 8
     static let radiusMedium: CGFloat = 12
