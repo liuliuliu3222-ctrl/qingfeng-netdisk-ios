@@ -67,7 +67,7 @@ struct MineView: View {
             Button("还原") { customNickname = nil }
             Button("取消", role: .cancel) {}
         }
-        .alert("修改昵称", isPresented: $showNicknameInput) {
+        .alert("昵称", isPresented: $showNicknameInput) {
             TextField("请输入昵称", text: $nicknameDraft)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled(true)
