@@ -93,17 +93,13 @@ struct MineView: View {
                         .font(.system(size: 18, weight: .bold))
                         .foregroundStyle(MD3.onSurface)
                         .lineLimit(1)
-                    HStack(spacing: 6) {
-                        Image(systemName: "crown.fill")
-                            .font(.system(size: 10))
-                        Text(session.me.tierName)
-                            .font(.system(size: 11, weight: .semibold))
-                    }
-                    .foregroundStyle(MD3.onPrimaryContainer)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 4)
-                    .background(MD3.primaryContainer)
-                    .clipShape(Capsule())
+                    Text(session.me.tierName)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(MD3.onPrimaryContainer)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 4)
+                        .background(MD3.primaryContainer)
+                        .clipShape(Capsule())
                 }
                 Spacer(minLength: 0)
                 // 切换账号按钮（原升级按钮的位置）
@@ -179,7 +175,7 @@ struct MineView: View {
                 Divider().overlay(MD3.outlineVariant)
                 MDRow(icon: "trash", title: "回收站") { showTrash = true }
                 Divider().overlay(MD3.outlineVariant)
-                MDRow(icon: "gearshape", title: "设置", subtitle: AppSettings.server) { showSettings = true }
+                MDRow(icon: "gearshape", title: "设置") { showSettings = true }
             }
         }
     }

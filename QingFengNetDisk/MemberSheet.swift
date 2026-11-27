@@ -79,29 +79,27 @@ struct MemberSheet: View {
                 } else {
                     ForEach(Array(session.me.tiers.enumerated()), id: \.element.id) { index, tier in
                         HStack(spacing: 12) {
-                            Image(systemName: tier.name == session.me.tierName ? "checkmark.seal.fill" : "seal")
-                                .font(.system(size: 16))
-                                .foregroundStyle(tier.name == session.me.tierName ? MD3.primary : MD3.onSurfaceVariant)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(tier.name)
                                     .font(.system(size: 14, weight: .medium))
                                     .foregroundStyle(MD3.onSurface)
-                                Text(ByteText.string(tier.quotaBytes))
-                                    .font(.system(size: 12))
-                                    .foregroundStyle(MD3.onSurfaceVariant)
+                                    // 去掉配额文字后，等级名整体略微下移，排版更协调
+                                    .offset(y: 3)
                             }
                             Spacer()
                             if tier.name == session.me.tierName {
                                 Text("当前")
                                     .font(.system(size: 11, weight: .semibold))
                                     .foregroundStyle(MD3.primary)
+                                    .offset(y: 3)
                             }
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
 
                         if index < session.me.tiers.count - 1 {
-                            Divider().overlay(MD3.outlineVariant).padding(.leading, 44)
+                            // 去掉图标后分隔线与等级名文字左对齐
+                            Divider().overlay(MD3.outlineVariant).padding(.leading, 16)
                         }
                     }
                 }
