@@ -39,15 +39,6 @@ struct MemberSheet: View {
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(MD3.onSurface)
                     Spacer()
-                    if session.me.isAdmin {
-                        Text("管理员")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(MD3.onPrimaryContainer)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(MD3.primaryContainer)
-                            .clipShape(Capsule())
-                    }
                 }
                 Text("已用 \(ByteText.string(session.me.usedBytes)) / \(ByteText.string(session.me.quotaBytes))")
                     .font(.system(size: 12))

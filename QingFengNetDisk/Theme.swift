@@ -52,6 +52,7 @@ enum MD3 {
     /// - 白银会员：浅银灰 / 黄金会员：浅金黄 / 管理员：浅紫 / 已封停：浅红 / 未授权：浅灰
     static func tierBadgeBackground(_ name: String) -> Color {
         if name.contains("管理员") { return Color.adaptive(light: 0xEDE7FA, dark: 0x3D2F5C) } // 浅紫
+        if name.contains("开发者") { return Color.adaptive(light: 0xDCEEFB, dark: 0x23425C) } // 浅蓝
         if name.contains("封停")   { return errorContainer }                                   // 浅红
         if name.contains("未授权") { return Color.adaptive(light: 0xECECEE, dark: 0x333337) } // 浅灰
         if name.contains("黄金")   { return Color.adaptive(light: 0xFFF2C2, dark: 0x5A4A16) } // 浅金黄

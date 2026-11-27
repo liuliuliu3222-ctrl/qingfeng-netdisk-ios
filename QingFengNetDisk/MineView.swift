@@ -57,7 +57,7 @@ struct MineView: View {
         }
         // 账号 ID 长按菜单：昵称 / 还原 / 取消（系统居中弹窗）
         .alert("账号昵称", isPresented: $showNicknameMenu) {
-            Button("昵称") {
+            Button("更改") {
                 nicknameDraft = customNickname ?? ""
                 // 稍延迟弹出输入框，避免两个系统弹窗同时 present 冲突
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
@@ -77,7 +77,7 @@ struct MineView: View {
             }
             Button("取消", role: .cancel) {}
         } message: {
-            Text("仅修改本机页面展示昵称，不影响账号本身")
+            Text("修改本机页面展示昵称")
         }
         .onChange(of: photoPickerItem) { newValue in
             Task {

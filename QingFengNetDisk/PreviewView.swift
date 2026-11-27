@@ -18,30 +18,37 @@ struct PreviewView: View {
     @State private var errorText: String?
 
     var body: some View {
-        VStack(spacing: 0) {
-            MDTopAppBar(
-                title: file.name,
-                subtitle: "\(file.kindTitle) · \(ByteText.string(file.size))",
-                showsBack: true,
-                onBack: { dismiss() },
-                trailing: AnyView(
-                    MDIconButton(icon: "square.and.arrow.down") { download() }
+        ZStack {
+            VStack(spacing: 0) {
+                MDTopAppBar(
+                    title: file.name,
+                    subtitle: "\(file.kindTitle) · \(ByteText.string(file.size))",
+                    showsBack: true,
+                    onBack: { dismiss() },
+                    trailing: AnyView(
+                        MDIconButton(icon: "square.and.arrow.down") { download() }
+                    )
                 )
-            )
 
-            content
-        }
-        .background(MD3.background.ignoresSafeArea())
-        .task { await prepare() }
-        .onDisappear {
-            player?.pause()
-            player = nil
-        }
-        .sheet(isPresented: $showQuickLook) {
-            if let url = downloadedURL {
-                QuickLookView(url: url)
-                    .ignoresSafeArea()
+                content
             }
+            .background(MD3.background.ignoresSafeArea())
+            .task { await prepare() }
+            .onDisappear {
+                player?.pause()
+                player = nil
+            }
+            .sheet(isPresented: $showQuickLook) {
+                if let url = downloadedURL {
+                    QuickLookView(url: url)
+                        .ignoresSafeArea()
+                }
+            }
+
+            // 预览页本身由 sheet 呈现，根视图上的全局 ToastOverlay 会被本 sheet 遮住，
+            // 导致下载提示看不到。这里内嵌一个 ToastOverlay，让绿色提示条在本页可见，
+            // 与首页反馈保持一致。
+            ToastOverlay()
         }
     }
 
@@ -221,8 +228,8 @@ struct PreviewView: View {
             do {
                 let url = try await Downloader.download(file: file)
                 downloadedURL = url
-                showQuickLook = true
-                ToastCentre.shared.show("已保存到「文件」- 清风网盘/下载")
+                // 不再自动弹 QuickLook（会盖住提示），补上与首页一致的绿色反馈条
+                ToastCentre.shared.show("已保存到下载")
             } catch {
                 ToastCentre.shared.show(error.localizedDescription)
             }
