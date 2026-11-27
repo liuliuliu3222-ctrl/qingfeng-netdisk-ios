@@ -20,8 +20,8 @@ extension Color {
 
 // MARK: - 主题系统：全局主色调（本地持久保存，实时生效）
 //
-// 6 套浅色系主题，统一只替换 MD3 的四个主色槽位（primary / onPrimary /
-// primaryContainer / onPrimaryContainer）。其余语义色（surface/background/error…）
+// 8 套主题（6 套浅色系 + 极简白 + 极致黑），统一只替换 MD3 的四个主色槽位
+// （primary / onPrimary / primaryContainer / onPrimaryContainer）。其余语义色（surface/background/error…）
 // 与页面布局、文字样式、图标形状全部保持不变。切换主题时 ThemeStore 发布
 // revision，AppEntry 用 .id(revision) 触发整棵视图树重建，所有主色位置即时刷新。
 
@@ -32,6 +32,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
     case softPink     // 浅柔粉
     case warmYellow   // 浅暖黄
     case grayPurple   // 浅灰紫
+    case minimalWhite // 极简白
+    case ultimateBlack// 极致黑
 
     var id: String { rawValue }
 
@@ -44,6 +46,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
         case .softPink:   return "浅柔粉"
         case .warmYellow: return "浅暖黄"
         case .grayPurple: return "浅灰紫"
+        case .minimalWhite: return "极简白"
+        case .ultimateBlack: return "极致黑"
         }
     }
 
@@ -56,6 +60,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
         case .softPink:   return Color(hex: 0xE07EA6)
         case .warmYellow: return Color(hex: 0xE0A93C)
         case .grayPurple: return Color(hex: 0x8E7BA6)
+        case .minimalWhite: return Color(hex: 0xF2F3F5)
+        case .ultimateBlack: return Color(hex: 0x2A2B2E)
         }
     }
 
@@ -68,6 +74,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
         case .softPink:   return Color.adaptive(light: 0xE07EA6, dark: 0xF4B4CD)
         case .warmYellow: return Color.adaptive(light: 0xC99427, dark: 0xE9C46A)
         case .grayPurple: return Color.adaptive(light: 0x8E7BA6, dark: 0xC6B6DE)
+        case .minimalWhite: return Color.adaptive(light: 0xE4E7EC, dark: 0x5A5F68)
+        case .ultimateBlack: return Color.adaptive(light: 0x24262B, dark: 0xE8EAEE)
         }
     }
 
@@ -79,6 +87,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
         case .softPink:   return Color.adaptive(light: 0xFFFFFF, dark: 0x48122A)
         case .warmYellow: return Color.adaptive(light: 0xFFFFFF, dark: 0x3A2B04)
         case .grayPurple: return Color.adaptive(light: 0xFFFFFF, dark: 0x2A2036)
+        case .minimalWhite: return Color.adaptive(light: 0x2B2F36, dark: 0x1C1E22)
+        case .ultimateBlack: return Color.adaptive(light: 0xFFFFFF, dark: 0x16181B)
         }
     }
 
@@ -90,6 +100,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
         case .softPink:   return Color.adaptive(light: 0xFCEAF1, dark: 0x571B36)
         case .warmYellow: return Color.adaptive(light: 0xFBF1DB, dark: 0x4B3A0B)
         case .grayPurple: return Color.adaptive(light: 0xF0ECF5, dark: 0x3B2F46)
+        case .minimalWhite: return Color.adaptive(light: 0xF4F6F9, dark: 0x363B42)
+        case .ultimateBlack: return Color.adaptive(light: 0xE7E9ED, dark: 0x2A2D31)
         }
     }
 
@@ -101,6 +113,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
         case .softPink:   return Color.adaptive(light: 0x5C1B39, dark: 0xFBD9E7)
         case .warmYellow: return Color.adaptive(light: 0x4A3506, dark: 0xF7E5B2)
         case .grayPurple: return Color.adaptive(light: 0x3A2A45, dark: 0xE5DAED)
+        case .minimalWhite: return Color.adaptive(light: 0x2B2F36, dark: 0xE4E8EE)
+        case .ultimateBlack: return Color.adaptive(light: 0x24262B, dark: 0xECEEF2)
         }
     }
 }
