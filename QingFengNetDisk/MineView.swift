@@ -118,16 +118,6 @@ struct MineView: View {
                                 .foregroundStyle(MD3.onPrimaryContainer)
                         }
                     }
-                    // 与主题呼应的彩色渐变描边
-                    .padding(2.5)
-                    .background(
-                        Circle().fill(
-                            LinearGradient(
-                                colors: [MD3.primary, AppPalette.brandPurpleDeep, AppPalette.lake],
-                                startPoint: .topLeading, endPoint: .bottomTrailing
-                            )
-                        )
-                    )
                 }
                 .buttonStyle(.plain)
 
@@ -202,10 +192,8 @@ struct MineView: View {
         MDCard(padding: 18) {
             HStack(spacing: 18) {
                 ZStack {
-                    RingProgress(fraction: session.me.fraction,
-                                 lineWidth: 9,
-                                 tint: AppPalette.lake,
-                                 track: AppPalette.paleGray)
+                    RingProgress(fraction: session.me.fraction, lineWidth: 9,
+                                 tint: AppPalette.lake, track: AppPalette.paleGray)
                         .frame(width: 78, height: 78)
                     Text("\(session.me.percent)%")
                         .font(.system(size: 15, weight: .bold))
@@ -230,7 +218,7 @@ struct MineView: View {
     private var entryCard: some View {
         MDCard(padding: 0) {
             VStack(spacing: 0) {
-                // 次要按钮统一浅灰底 + 对应功能色小色标（退出登录仍保持红色警示）
+                // 次要按钮统一浅灰底 + 对应功能色小色标（退出登录仍为红色警示）
                 let allFiles = AppPalette.fileTint("image")
                 let trash = AppPalette.fileTint("zip")
                 let theme = AppPalette.fileTint("audio")
@@ -238,15 +226,15 @@ struct MineView: View {
                 MDRow(icon: "folder",
                       iconTint: allFiles.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "全部文件") { switchToFiles() }
-                Divider().overlay(AppPalette.hairline)
+                Divider().overlay(MD3.outlineVariant)
                 MDRow(icon: "trash",
                       iconTint: trash.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "回收站") { showTrash = true }
-                Divider().overlay(AppPalette.hairline)
+                Divider().overlay(MD3.outlineVariant)
                 MDRow(icon: "paintbrush",
                       iconTint: theme.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "主题") { showTheme = true }
-                Divider().overlay(AppPalette.hairline)
+                Divider().overlay(MD3.outlineVariant)
                 MDRow(icon: "gearshape",
                       iconTint: settings.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "设置") { showSettings = true }

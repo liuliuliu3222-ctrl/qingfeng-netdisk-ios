@@ -55,15 +55,13 @@ struct LoginView: View {
                                         text: $username,
                                         icon: "person",
                                         keyboard: .default,
-                                        submitLabel: .next,
-                                        focusTint: AppPalette.fileTint("image").foreground)
+                                        submitLabel: .next)
 
                             MDTextField(title: "密码",
                                         text: $password,
                                         icon: "lock",
                                         secure: true,
                                         submitLabel: .go,
-                                        focusTint: AppPalette.softGreen,
                                         onSubmit: submit)
 
                             if !message.isEmpty {
@@ -81,7 +79,6 @@ struct LoginView: View {
                             MDPrimaryButton(title: registerMode ? "注册并进入" : "登录",
                                             icon: nil,
                                             enabled: !busy,
-                                            color: AppPalette.brandPurple,
                                             action: submit)
 
                             Button {
@@ -91,7 +88,7 @@ struct LoginView: View {
                             } label: {
                                 Text(registerMode ? "已有账号？去登录" : "还没有账号？去注册")
                                     .font(.system(size: 14, weight: .semibold))
-                                    .foregroundStyle(AppPalette.warmOrange)
+                                    .foregroundStyle(MD3.primary)
                             }
                             .buttonStyle(.plain)
                         }
@@ -107,13 +104,13 @@ struct LoginView: View {
                             Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
                         }
                         .font(.system(size: 12))
-                        .foregroundStyle(AppPalette.mutedInfo)
+                        .foregroundStyle(MD3.onSurfaceVariant)
                     }
                     .buttonStyle(.plain)
 
                     Text("清风网盘 iOS 版 · \(AppSettings.appVersion)")
                         .font(.system(size: 11))
-                        .foregroundStyle(AppPalette.mutedInfo.opacity(0.8))
+                        .foregroundStyle(MD3.onSurfaceVariant.opacity(0.7))
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, addAccountMode ? 16 : 48)
@@ -179,23 +176,12 @@ struct LoginView: View {
 
     private var header: some View {
         VStack(spacing: 12) {
-            // 桌面端同款蓝底白云应用图标，圆角对齐，渐变描边呼应
-            ZStack {
-                Image("LoginLogo")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 86, height: 86)
-                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            }
-            .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(
-                        LinearGradient(colors: [AppPalette.brandPurple, AppPalette.lake],
-                                       startPoint: .topLeading, endPoint: .bottomTrailing),
-                        lineWidth: 2
-                    )
-            )
-            .shadow(color: AppPalette.brandPurple.opacity(0.25), radius: 12, x: 0, y: 5)
+            // 桌面端同款蓝底白云应用图标，尺寸/圆角与原占位对齐
+            Image("LoginLogo")
+                .resizable()
+                .scaledToFill()
+                .frame(width: 78, height: 78)
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             Text("清风网盘")
                 .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(MD3.onSurface)

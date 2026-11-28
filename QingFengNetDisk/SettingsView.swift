@@ -85,13 +85,13 @@ struct SettingsView: View {
                             MDPrimaryButton(title: testing ? "测试中…" : "保存并测试连接",
                                             icon: "wifi",
                                             enabled: !testing,
-                                            color: AppPalette.brandPurple,
                                             action: save)
                         }
                     }
 
                     MDCard(padding: 0) {
                         VStack(spacing: 0) {
+                            // 次要按钮统一浅灰底 + 对应功能色小色标（退出登录仍为红色警示）
                             let cacheBg = AppPalette.subtleButtonBg
                             MDRow(icon: "trash.slash",
                                   iconTint: AppPalette.fileTint("doc").foreground,
@@ -102,7 +102,7 @@ struct SettingsView: View {
                                 ThumbnailStore.shared.clearDisk()
                                 toast.show("缩略图缓存已清空")
                             }
-                            Divider().overlay(AppPalette.hairline)
+                            Divider().overlay(MD3.outlineVariant)
                             MDRow(icon: "arrow.clockwise.circle",
                                   iconTint: AppPalette.fileTint("audio").foreground,
                                   iconBackground: cacheBg,
@@ -111,7 +111,7 @@ struct SettingsView: View {
                                   showsChevron: false) {
                                 clearAllCache()
                             }
-                            Divider().overlay(AppPalette.hairline)
+                            Divider().overlay(MD3.outlineVariant)
                             MDRow(icon: "square.split.2x2",
                                   iconTint: AppPalette.fileTint("zip").foreground,
                                   iconBackground: cacheBg,
@@ -120,7 +120,7 @@ struct SettingsView: View {
                                   showsChevron: false) {
                                 showChunkSizePicker = true
                             }
-                            Divider().overlay(AppPalette.hairline)
+                            Divider().overlay(MD3.outlineVariant)
                             MDRow(icon: "doc.on.doc",
                                   iconTint: AppPalette.fileTint("image").foreground,
                                   iconBackground: cacheBg,
@@ -130,7 +130,7 @@ struct SettingsView: View {
                                 UIPasteboard.general.string = sharecode
                                 toast.show("已复制分享码")
                             }
-                            Divider().overlay(AppPalette.hairline)
+                            Divider().overlay(MD3.outlineVariant)
                             MDRow(icon: "globe",
                                   iconTint: AppPalette.lake,
                                   iconBackground: cacheBg,

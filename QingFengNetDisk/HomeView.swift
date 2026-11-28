@@ -34,14 +34,12 @@ struct HomeView: View {
                 subtitle: "欢迎使用",
                 trailing: AnyView(
                     HStack(spacing: 0) {
-                        MDIconButton(icon: "magnifyingglass", tint: AppPalette.onNavy) { switchToFiles() }
-                        SpinningRefreshIcon(tint: AppPalette.onNavy) {
+                        MDIconButton(icon: "magnifyingglass") { switchToFiles() }
+                        SpinningRefreshIcon {
                             _ = Task { await refresh() }
                         }
                     }
-                ),
-                barColor: AppPalette.navy,
-                barForeground: AppPalette.onNavy
+                )
             )
 
             ScrollView {

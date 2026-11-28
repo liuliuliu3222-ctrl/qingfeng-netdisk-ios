@@ -155,7 +155,7 @@ struct FilesView: View {
         }
         .background(MD3.background.ignoresSafeArea())
         .overlay(alignment: .bottomTrailing) {
-            MDFab(icon: "plus", label: "上传", color: AppPalette.warmOrange) { showSourceDialog = true }
+            MDFab(icon: "plus", label: "上传") { showSourceDialog = true }
                 .padding(.trailing, 20)
                 .padding(.bottom, 100)
         }
@@ -322,7 +322,7 @@ struct FilesView: View {
 
                     if index < items.count - 1 {
                         Divider()
-                            .overlay(AppPalette.hairline)
+                            .overlay(MD3.outlineVariant)
                             .padding(.leading, 72)
                     }
                 }

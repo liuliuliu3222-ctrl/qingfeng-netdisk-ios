@@ -16,8 +16,6 @@ struct QingFengApp: App {
         UITableView.appearance().showsHorizontalScrollIndicator = false
         UICollectionView.appearance().showsVerticalScrollIndicator = false
         UICollectionView.appearance().showsHorizontalScrollIndicator = false
-        // 底部导航：选中态由 .tint(MD3.primary) 控制，未选中态用浅灰
-        UITabBar.appearance().unselectedItemTintColor = UIColor(AppPalette.mutedInfo)
     }
 
     var body: some Scene {

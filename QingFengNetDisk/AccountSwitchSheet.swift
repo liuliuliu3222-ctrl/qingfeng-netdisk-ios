@@ -23,8 +23,8 @@ struct AccountSwitchSheet: View {
     /// 当前被按住的账号（驱动账号名按压变淡，与首页文件按压观感一致）
     @State private var pressedAccount: String?
 
-    // 已登录账号图标沿用「我的」页主题紫色（醒目品牌紫）
-    private let qfGreen = AppPalette.brandPurple
+    // 目标截图实测配色：全页面统一纯色 #2FAE7A，不再使用渐变
+    private let qfGreen = MD3.primary                              // 浅色 = #2FAE7A
     private let sectionTitleColor = Color.adaptive(light: 0x85858B, dark: 0x98989F)
     private let separatorColor = Color.adaptive(light: 0xE7E7E8, dark: 0x3A3A3C)
     private let cardRadius: CGFloat = 30
@@ -164,14 +164,6 @@ struct AccountSwitchSheet: View {
         .padding(.horizontal, 18)
         .frame(height: 58)
         .contentShape(Rectangle())
-        // 选中账号（当前登录）加细彩色描边，不改动原有列表结构
-        .overlay(
-            RoundedRectangle(cornerRadius: 10)
-                .stroke(qfGreen.opacity(0.5), lineWidth: 1)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 6)
-                .opacity(isCurrent ? 1 : 0)
-        )
         .onTapGesture {
             if isCurrent {
                 ToastCentre.shared.show("当前已登录该账号")
@@ -213,11 +205,11 @@ struct AccountSwitchSheet: View {
                 // 图标本身约 26pt 高；布局宽度仍按 24pt 计，使文字与账号行左缘对齐
                 Image(systemName: "person.badge.plus")
                     .font(.system(size: 26, weight: .regular))
-                    .foregroundStyle(AppPalette.softGreen)
+                    .foregroundStyle(qfGreen)
                     .frame(width: 24, alignment: .leading)
                 Text("添加新账号")
                     .font(.system(size: 17))
-                    .foregroundStyle(AppPalette.softGreen)
+                    .foregroundStyle(qfGreen)
                 Spacer(minLength: 8)
             }
             .padding(.horizontal, 18)
@@ -227,9 +219,5 @@ struct AccountSwitchSheet: View {
         .buttonStyle(.plain)
         .background(Color(uiColor: .systemBackground))
         .clipShape(RoundedRectangle(cornerRadius: cardRadius))
-        .overlay(
-            RoundedRectangle(cornerRadius: cardRadius)
-                .stroke(AppPalette.softGreen.opacity(0.35), lineWidth: 1)
-        )
     }
 }
