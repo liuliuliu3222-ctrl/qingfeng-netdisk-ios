@@ -234,17 +234,21 @@ struct MineView: View {
                 let trash = AppPalette.fileTint("zip")
                 let theme = AppPalette.fileTint("audio")
                 let settings = AppPalette.fileTint("doc")
-                MDRow(icon: "folder", title: "全部文件",
-                      iconTint: allFiles.foreground, iconBackground: allFiles.background) { switchToFiles() }
+                MDRow(icon: "folder",
+                      iconTint: allFiles.foreground, iconBackground: allFiles.background,
+                      title: "全部文件") { switchToFiles() }
                 Divider().overlay(AppPalette.hairline)
-                MDRow(icon: "trash", title: "回收站",
-                      iconTint: trash.foreground, iconBackground: trash.background) { showTrash = true }
+                MDRow(icon: "trash",
+                      iconTint: trash.foreground, iconBackground: trash.background,
+                      title: "回收站") { showTrash = true }
                 Divider().overlay(AppPalette.hairline)
-                MDRow(icon: "paintbrush", title: "主题",
-                      iconTint: theme.foreground, iconBackground: theme.background) { showTheme = true }
+                MDRow(icon: "paintbrush",
+                      iconTint: theme.foreground, iconBackground: theme.background,
+                      title: "主题") { showTheme = true }
                 Divider().overlay(AppPalette.hairline)
-                MDRow(icon: "gearshape", title: "设置",
-                      iconTint: settings.foreground, iconBackground: settings.background) { showSettings = true }
+                MDRow(icon: "gearshape",
+                      iconTint: settings.foreground, iconBackground: settings.background,
+                      title: "设置") { showSettings = true }
             }
         }
     }

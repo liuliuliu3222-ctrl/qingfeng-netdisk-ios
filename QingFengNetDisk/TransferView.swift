@@ -119,7 +119,7 @@ struct TransferView: View {
 
     private func taskRow(_ task: TransferTask) -> some View {
         let color = taskColor(task)
-        Button {
+        return Button {
             // 点任务本身：切换该任务的暂停/恢复，真实作用于底层传输
             store.togglePause(id: task.id)
         } label: {
