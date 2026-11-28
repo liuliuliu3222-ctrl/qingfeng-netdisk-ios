@@ -34,12 +34,14 @@ struct HomeView: View {
                 subtitle: "欢迎使用",
                 trailing: AnyView(
                     HStack(spacing: 0) {
-                        MDIconButton(icon: "magnifyingglass") { switchToFiles() }
-                        SpinningRefreshIcon {
+                        MDIconButton(icon: "magnifyingglass", tint: AppPalette.onNavy) { switchToFiles() }
+                        SpinningRefreshIcon(tint: AppPalette.onNavy) {
                             _ = Task { await refresh() }
                         }
                     }
-                )
+                ),
+                barColor: AppPalette.navy,
+                barForeground: AppPalette.onNavy
             )
 
             ScrollView {
@@ -99,9 +101,9 @@ struct HomeView: View {
                 GeometryReader { proxy in
                     ZStack(alignment: .leading) {
                         Capsule()
-                            .fill(MD3.surfaceContainerHighest)
+                            .fill(AppPalette.paleGray)
                         Capsule()
-                            .fill(MD3.primary)
+                            .fill(AppPalette.lake)
                             .frame(width: max(4, proxy.size.width * session.me.fraction))
                     }
                 }
@@ -139,12 +141,13 @@ struct HomeView: View {
                     } label: {
                         VStack(spacing: 8) {
                             ZStack {
+                                let tint = AppPalette.fileTint(item.1)
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(MD3.primaryContainer)
+                                    .fill(tint.background)
                                     .frame(width: 46, height: 46)
                                 Image(systemName: item.2)
                                     .font(.system(size: 19, weight: .medium))
-                                    .foregroundStyle(MD3.primary)
+                                    .foregroundStyle(tint.foreground)
                             }
                             Text(item.0)
                                 .font(.system(size: 11, weight: .medium))

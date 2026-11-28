@@ -119,6 +119,19 @@ struct QFFile: Identifiable, Hashable {
     enum Kind {
         case folder, image, video, audio, text, pdf, archive, document, sheet, other
 
+        /// 多彩分层配色分类键（对应 AppPalette.fileTint）
+        var key: String {
+            switch self {
+            case .folder:   return "folder"
+            case .image:    return "image"
+            case .video:    return "video"
+            case .audio:    return "audio"
+            case .archive:  return "zip"
+            case .text, .pdf, .document, .sheet: return "doc"
+            case .other:    return "other"
+            }
+        }
+
         var symbol: String {
             switch self {
             case .folder: return "folder.fill"

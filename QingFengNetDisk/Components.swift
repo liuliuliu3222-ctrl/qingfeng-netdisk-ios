@@ -48,8 +48,9 @@ struct FileRow: View {
 
     private var iconView: some View {
         ZStack {
+            let tint = AppPalette.fileTint(file.kind.key)
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(MD3.primaryContainer)
+                .fill(tint.background)
                 .frame(width: 42, height: 42)
             if let thumbnail = thumbnail {
                 Image(uiImage: thumbnail)
@@ -60,7 +61,7 @@ struct FileRow: View {
             } else {
                 Image(systemName: file.kind.symbol)
                     .font(.system(size: 17, weight: .medium))
-                    .foregroundStyle(MD3.primary)
+                    .foregroundStyle(tint.foreground)
             }
         }
     }

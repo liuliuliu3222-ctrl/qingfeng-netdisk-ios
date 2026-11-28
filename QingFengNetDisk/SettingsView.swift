@@ -85,43 +85,55 @@ struct SettingsView: View {
                             MDPrimaryButton(title: testing ? "测试中…" : "保存并测试连接",
                                             icon: "wifi",
                                             enabled: !testing,
+                                            color: AppPalette.brandPurple,
                                             action: save)
                         }
                     }
 
                     MDCard(padding: 0) {
                         VStack(spacing: 0) {
+                            let cacheBg = Color.adaptive(light: 0xF0F2F4, dark: 0x2C3238)
                             MDRow(icon: "trash.slash",
+                                  iconTint: AppPalette.fileTint("doc").foreground,
+                                  iconBackground: cacheBg,
                                   title: "清空缩略图缓存",
                                   subtitle: "释放本机缓存占用",
                                   showsChevron: false) {
                                 ThumbnailStore.shared.clearDisk()
                                 toast.show("缩略图缓存已清空")
                             }
-                            Divider().overlay(MD3.outlineVariant)
+                            Divider().overlay(AppPalette.hairline)
                             MDRow(icon: "arrow.clockwise.circle",
+                                  iconTint: AppPalette.fileTint("audio").foreground,
+                                  iconBackground: cacheBg,
                                   title: "清除全部缓存",
                                   subtitle: "缩略图 + 下载文件 + 临时文件",
                                   showsChevron: false) {
                                 clearAllCache()
                             }
-                            Divider().overlay(MD3.outlineVariant)
+                            Divider().overlay(AppPalette.hairline)
                             MDRow(icon: "square.split.2x2",
+                                  iconTint: AppPalette.fileTint("zip").foreground,
+                                  iconBackground: cacheBg,
                                   title: "上传分片大小",
                                   subtitle: "当前：\(chunkSizeMB) MB",
                                   showsChevron: false) {
                                 showChunkSizePicker = true
                             }
-                            Divider().overlay(MD3.outlineVariant)
+                            Divider().overlay(AppPalette.hairline)
                             MDRow(icon: "doc.on.doc",
+                                  iconTint: AppPalette.fileTint("image").foreground,
+                                  iconBackground: cacheBg,
                                   title: "当前分享码",
                                   subtitle: sharecode.isEmpty ? "（空）" : sharecode,
                                   showsChevron: false) {
                                 UIPasteboard.general.string = sharecode
                                 toast.show("已复制分享码")
                             }
-                            Divider().overlay(MD3.outlineVariant)
+                            Divider().overlay(AppPalette.hairline)
                             MDRow(icon: "globe",
+                                  iconTint: AppPalette.lake,
+                                  iconBackground: cacheBg,
                                   title: "网页浏览",
                                   subtitle: browserURLText,
                                   showsChevron: false) {

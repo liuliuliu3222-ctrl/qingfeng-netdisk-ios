@@ -23,7 +23,8 @@ struct TransferView: View {
                     if visibleTasks.isEmpty {
                         MDEmptyState(icon: kind == .upload ? "arrow.up.circle" : "arrow.down.circle",
                                      title: kind == .upload ? "暂无上传任务" : "暂无下载任务",
-                                     detail: kind == .upload ? "在「文件」页点右下角 + 上传文件" : "预览文件时点「下载」")
+                                     detail: kind == .upload ? "在「文件」页点右下角 + 上传文件" : "预览文件时点「下载」",
+                                     accent: kind == .upload ? AppPalette.warmOrange : AppPalette.lake)
                             .frame(minHeight: 360)
                     } else {
                         MDCard(padding: 0) {
@@ -64,6 +65,7 @@ struct TransferView: View {
     private var segmented: some View {
         HStack(spacing: 8) {
             ForEach([TransferTask.Kind.upload, TransferTask.Kind.download], id: \.rawValue) { item in
+                let tagColor = item == .upload ? AppPalette.warmOrange : AppPalette.lake
                 Button {
                     kind = item
                 } label: {
@@ -72,10 +74,10 @@ struct TransferView: View {
                         Text("\(item.title)\(store.items(kind: item).isEmpty ? "" : " \(store.items(kind: item).count)")")
                             .font(.system(size: 13, weight: .semibold))
                     }
-                    .foregroundStyle(kind == item ? MD3.onPrimaryContainer : MD3.onSurfaceVariant)
+                    .foregroundStyle(kind == item ? .white : tagColor)
                     .padding(.horizontal, 16)
                     .frame(height: 38)
-                    .background(kind == item ? MD3.primaryContainer : MD3.surfaceContainerHigh)
+                    .background(kind == item ? tagColor : tagColor.opacity(0.12))
                     .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -108,7 +110,15 @@ struct TransferView: View {
         .buttonStyle(.plain)
     }
 
+    /// 任务状态色：失败红 > 完成绿 > 上传橙 / 下载湖蓝
+    private func taskColor(_ task: TransferTask) -> Color {
+        if task.state == .failed { return MD3.error }
+        if task.state == .done { return AppPalette.doneGreen }
+        return task.kind == .upload ? AppPalette.warmOrange : AppPalette.lake
+    }
+
     private func taskRow(_ task: TransferTask) -> some View {
+        let color = taskColor(task)
         Button {
             // 点任务本身：切换该任务的暂停/恢复，真实作用于底层传输
             store.togglePause(id: task.id)
@@ -116,11 +126,11 @@ struct TransferView: View {
             HStack(spacing: 14) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(task.state == .failed ? MD3.errorContainer : MD3.primaryContainer)
+                        .fill(color.opacity(0.14))
                         .frame(width: 42, height: 42)
                     Image(systemName: task.kind.symbol)
                         .font(.system(size: 17, weight: .medium))
-                        .foregroundStyle(task.state == .failed ? MD3.error : MD3.primary)
+                        .foregroundStyle(color)
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -129,7 +139,7 @@ struct TransferView: View {
                         .foregroundStyle(MD3.onSurface)
                         .lineLimit(1)
                     ProgressView(value: Double(task.percent), total: 100)
-                        .tint(task.state == .failed ? MD3.error : MD3.primary)
+                        .tint(color)
                     Text(task.statusText)
                         .font(.system(size: 11))
                         .foregroundStyle(task.state == .failed ? MD3.error : MD3.onSurfaceVariant)

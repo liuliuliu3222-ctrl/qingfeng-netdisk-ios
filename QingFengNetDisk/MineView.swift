@@ -118,6 +118,16 @@ struct MineView: View {
                                 .foregroundStyle(MD3.onPrimaryContainer)
                         }
                     }
+                    // 与主题呼应的彩色渐变描边
+                    .padding(2.5)
+                    .background(
+                        Circle().fill(
+                            LinearGradient(
+                                colors: [MD3.primary, AppPalette.brandPurpleDeep, AppPalette.lake],
+                                startPoint: .topLeading, endPoint: .bottomTrailing
+                            )
+                        )
+                    )
                 }
                 .buttonStyle(.plain)
 
@@ -192,7 +202,10 @@ struct MineView: View {
         MDCard(padding: 18) {
             HStack(spacing: 18) {
                 ZStack {
-                    RingProgress(fraction: session.me.fraction, lineWidth: 9)
+                    RingProgress(fraction: session.me.fraction,
+                                 lineWidth: 9,
+                                 tint: AppPalette.lake,
+                                 track: AppPalette.paleGray)
                         .frame(width: 78, height: 78)
                     Text("\(session.me.percent)%")
                         .font(.system(size: 15, weight: .bold))
@@ -217,13 +230,21 @@ struct MineView: View {
     private var entryCard: some View {
         MDCard(padding: 0) {
             VStack(spacing: 0) {
-                MDRow(icon: "folder", title: "全部文件") { switchToFiles() }
-                Divider().overlay(MD3.outlineVariant)
-                MDRow(icon: "trash", title: "回收站") { showTrash = true }
-                Divider().overlay(MD3.outlineVariant)
-                MDRow(icon: "paintbrush", title: "主题") { showTheme = true }
-                Divider().overlay(MD3.outlineVariant)
-                MDRow(icon: "gearshape", title: "设置") { showSettings = true }
+                let allFiles = AppPalette.fileTint("image")
+                let trash = AppPalette.fileTint("zip")
+                let theme = AppPalette.fileTint("audio")
+                let settings = AppPalette.fileTint("doc")
+                MDRow(icon: "folder", title: "全部文件",
+                      iconTint: allFiles.foreground, iconBackground: allFiles.background) { switchToFiles() }
+                Divider().overlay(AppPalette.hairline)
+                MDRow(icon: "trash", title: "回收站",
+                      iconTint: trash.foreground, iconBackground: trash.background) { showTrash = true }
+                Divider().overlay(AppPalette.hairline)
+                MDRow(icon: "paintbrush", title: "主题",
+                      iconTint: theme.foreground, iconBackground: theme.background) { showTheme = true }
+                Divider().overlay(AppPalette.hairline)
+                MDRow(icon: "gearshape", title: "设置",
+                      iconTint: settings.foreground, iconBackground: settings.background) { showSettings = true }
             }
         }
     }

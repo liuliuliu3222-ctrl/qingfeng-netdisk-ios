@@ -20,94 +20,95 @@ extension Color {
 
 // MARK: - 主题系统：全局主色调（本地持久保存，实时生效）
 //
-// 7 套主题（6 套浅色系 + 极致黑），统一只替换 MD3 的四个主色槽位
-// （primary / onPrimary / primaryContainer / onPrimaryContainer）。其余语义色（surface/background/error…）
-// 与页面布局、文字样式、图标形状全部保持不变。切换主题时 ThemeStore 发布
-// revision，AppEntry 用 .id(revision) 触发整棵视图树重建，所有主色位置即时刷新。
+// 7 套主题（默认紫 + 6 套浅色系），放在最上面的「默认」为紫色系主色，
+// 统一只替换 MD3 的四个主色槽位（primary / onPrimary / primaryContainer / onPrimaryContainer）。
+// 其余语义色（surface/background/error…）与页面布局、文字样式、图标形状全部保持不变。
+// 切换主题时 ThemeStore 发布 revision，AppEntry 用 .id(revision) 触发整棵视图树重建，
+// 所有主色位置即时刷新。全站多彩分层配色见 AppPalette（固定功能色，不随主题变化）。
 
 enum AppTheme: String, CaseIterable, Identifiable {
-    case bluePurple   // 浅蓝紫（默认）
+    case standard     // 默认（紫色系主色）
+    case bluePurple   // 浅蓝紫
     case clearGreen   // 浅清绿（原有软件主色）
     case skyBlue      // 浅天蓝
     case softPink     // 浅柔粉
     case warmYellow   // 浅暖黄
     case grayPurple   // 浅灰紫
-    case ultimateBlack// 极致黑
 
     var id: String { rawValue }
 
     /// 主题展示名
     var name: String {
         switch self {
+        case .standard:   return "默认"
         case .bluePurple: return "浅蓝紫"
         case .clearGreen: return "浅清绿"
         case .skyBlue:    return "浅天蓝"
         case .softPink:   return "浅柔粉"
         case .warmYellow: return "浅暖黄"
         case .grayPurple: return "浅灰紫"
-        case .ultimateBlack: return "极致黑"
         }
     }
 
     /// 选择页圆形色块（取该主题主色的浅色值）
     var swatch: Color {
         switch self {
+        case .standard:   return Color(hex: 0x7B5FC7)
         case .bluePurple: return Color(hex: 0x6C63B8)
         case .clearGreen: return Color(hex: 0x2FAE7A)
         case .skyBlue:    return Color(hex: 0x3A9BD8)
         case .softPink:   return Color(hex: 0xE07EA6)
         case .warmYellow: return Color(hex: 0xE0A93C)
         case .grayPurple: return Color(hex: 0x8E7BA6)
-        case .ultimateBlack: return Color(hex: 0x2A2B2E)
         }
     }
 
     /// 该主题的四个主色槽位（浅/深两套，跟随系统外观自动适配）
     var primary: Color {
         switch self {
+        case .standard:   return Color.adaptive(light: 0x7355C7, dark: 0xBBA7EF)
         case .bluePurple: return Color.adaptive(light: 0x6C63B8, dark: 0xB4A9E8)
         case .clearGreen: return Color.adaptive(light: 0x2FAE7A, dark: 0x6FD9AC)
         case .skyBlue:    return Color.adaptive(light: 0x3A9BD8, dark: 0x8FD2F5)
         case .softPink:   return Color.adaptive(light: 0xE07EA6, dark: 0xF4B4CD)
         case .warmYellow: return Color.adaptive(light: 0xC99427, dark: 0xE9C46A)
         case .grayPurple: return Color.adaptive(light: 0x8E7BA6, dark: 0xC6B6DE)
-        case .ultimateBlack: return Color.adaptive(light: 0x24262B, dark: 0xE8EAEE)
         }
     }
 
     var onPrimary: Color {
         switch self {
+        case .standard:   return Color.adaptive(light: 0xFFFFFF, dark: 0x2A1C4D)
         case .bluePurple: return Color.adaptive(light: 0xFFFFFF, dark: 0x241E46)
         case .clearGreen: return Color.adaptive(light: 0xFFFFFF, dark: 0x00382A)
         case .skyBlue:    return Color.adaptive(light: 0xFFFFFF, dark: 0x082E42)
         case .softPink:   return Color.adaptive(light: 0xFFFFFF, dark: 0x48122A)
         case .warmYellow: return Color.adaptive(light: 0xFFFFFF, dark: 0x3A2B04)
         case .grayPurple: return Color.adaptive(light: 0xFFFFFF, dark: 0x2A2036)
-        case .ultimateBlack: return Color.adaptive(light: 0xFFFFFF, dark: 0x16181B)
         }
     }
 
     var primaryContainer: Color {
         switch self {
+        case .standard:   return Color.adaptive(light: 0xEDE6FB, dark: 0x3A2C63)
         case .bluePurple: return Color.adaptive(light: 0xECE9FA, dark: 0x342C5C)
         case .clearGreen: return Color.adaptive(light: 0xE6F5EE, dark: 0x0F3D2E)
         case .skyBlue:    return Color.adaptive(light: 0xE5F3FC, dark: 0x10384F)
         case .softPink:   return Color.adaptive(light: 0xFCEAF1, dark: 0x571B36)
         case .warmYellow: return Color.adaptive(light: 0xFBF1DB, dark: 0x4B3A0B)
         case .grayPurple: return Color.adaptive(light: 0xF0ECF5, dark: 0x3B2F46)
-        case .ultimateBlack: return Color.adaptive(light: 0xE7E9ED, dark: 0x2A2D31)
         }
     }
 
     var onPrimaryContainer: Color {
         switch self {
+        case .standard:   return Color.adaptive(light: 0x3B2A6B, dark: 0xE6DCFF)
         case .bluePurple: return Color.adaptive(light: 0x302662, dark: 0xDCD5FF)
         case .clearGreen: return Color.adaptive(light: 0x0F3D2E, dark: 0xD5F4E6)
         case .skyBlue:    return Color.adaptive(light: 0x0E3E5C, dark: 0xD4EAFB)
         case .softPink:   return Color.adaptive(light: 0x5C1B39, dark: 0xFBD9E7)
         case .warmYellow: return Color.adaptive(light: 0x4A3506, dark: 0xF7E5B2)
         case .grayPurple: return Color.adaptive(light: 0x3A2A45, dark: 0xE5DAED)
-        case .ultimateBlack: return Color.adaptive(light: 0x24262B, dark: 0xECEEF2)
         }
     }
 }
@@ -122,8 +123,8 @@ final class ThemeStore: ObservableObject {
 
     private init() {
         let saved = UserDefaults.standard.string(forKey: ThemeStore.themeKey) ?? ""
-        // 默认主题为极致黑；已删除的主题（如极简白）或未知值命中 nil 时也回退到极致黑。
-        current = AppTheme(rawValue: saved) ?? .ultimateBlack
+        // 默认主题为「默认」（紫色）；已删除的主题（如极致黑）或未知值命中 nil 时也回退到默认。
+        current = AppTheme(rawValue: saved) ?? .standard
     }
 
     /// 选择主题：即时生效 + 本地持久保存 + 发布刷新信号
@@ -187,6 +188,63 @@ enum MD3 {
     static let radiusExtraLarge: CGFloat = 28
 }
 
+// MARK: - 全站多彩分层配色（固定功能色，不随主题换肤变化）
+//
+// 打破单色单调感：各功能区域使用专属固定色，与主题主色（MD3.primary）解耦。
+// 主题主色仅用于「底部导航选中态 / 输入框聚焦边框 / 头像渐变描边」等呼应位置。
+enum AppPalette {
+    // 首页顶部导航栏：柔和藏青
+    static let navy = Color.adaptive(light: 0x2E4B7C, dark: 0x1C3055)
+    static let onNavy = Color.white
+
+    // 进度条 / 圆环：已用湖蓝、剩余浅灰
+    static let lake = Color(hex: 0x2E9BD8)
+    static let paleGray = Color.adaptive(light: 0xE7EBEF, dark: 0x39414A)
+
+    // 暖橙（上传按钮 / 上传标签 / 去注册）
+    static let warmOrange = Color(hex: 0xEE8A3C)
+    // 明黄浅底（文件夹）
+    static let folderYellow = Color.adaptive(light: 0xFFF3CC, dark: 0x5A4D1C)
+    static let folderYellowFg = Color.adaptive(light: 0xB8901E, dark: 0xF0D878)
+    // 柔和浅绿（添加新账号 / 完成态）
+    static let softGreen = Color(hex: 0x3FB384)
+    static let doneGreen = Color(hex: 0x2FAE7A)
+
+    // 品牌紫（登录/主操作/账号图标 固定醒目紫，不随主题变化）
+    static let brandPurple = Color(hex: 0x7355C7)
+    static let brandPurpleDeep = Color(hex: 0x8E6FD6)
+    // 极浅灰（列表分隔线）
+    static let hairline = Color.adaptive(light: 0xF0F2F4, dark: 0x2C3238)
+    // 浅色弱化（底部服务器信息）
+    static let mutedInfo = Color.adaptive(light: 0xAEB6BE, dark: 0x6E767F)
+
+    /// 文件类型专属小色标：返回 (浅底色, 同色系图标色)。
+    /// - zip 浅紫 / audio 浅绿 / doc 浅橙 / video 浅红 / image 浅蓝 / folder 明黄
+    static func fileTint(_ key: String) -> (background: Color, foreground: Color) {
+        switch key {
+        case "zip", "archive":
+            return (Color.adaptive(light: 0xEEE7FB, dark: 0x3E3260),
+                    Color.adaptive(light: 0x7B5FC7, dark: 0xC4B1F0))
+        case "audio":
+            return (Color.adaptive(light: 0xE3F5EA, dark: 0x1E4636),
+                    Color.adaptive(light: 0x2FAE7A, dark: 0x7FDDB4))
+        case "doc", "text", "pdf", "sheet", "document":
+            return (Color.adaptive(light: 0xFDEBDB, dark: 0x513920),
+                    Color.adaptive(light: 0xDD8636, dark: 0xF2BE8C))
+        case "video":
+            return (Color.adaptive(light: 0xFDE6E6, dark: 0x552A2A),
+                    Color.adaptive(light: 0xDE5A5A, dark: 0xF3A0A0))
+        case "image":
+            return (Color.adaptive(light: 0xE1F1FB, dark: 0x1E3E52),
+                    Color.adaptive(light: 0x2E9BD8, dark: 0x8ACFEF))
+        case "folder":
+            return (folderYellow, folderYellowFg)
+        default:
+            return (MD3.primaryContainer, MD3.primary)
+        }
+    }
+}
+
 // MARK: - 通用修饰
 
 struct MDFill: ViewModifier {
@@ -212,6 +270,8 @@ struct MDPrimaryButton: View {
     let title: String
     var icon: String?
     var enabled: Bool = true
+    /// 自定义按钮底色（如设置页/登录页固定醒目紫）；nil 时用主题主色
+    var color: Color? = nil
     let action: () -> Void
 
     var body: some View {
@@ -224,8 +284,8 @@ struct MDPrimaryButton: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 52)
-            .foregroundStyle(MD3.onPrimary)
-            .background(enabled ? MD3.primary : MD3.onSurfaceVariant.opacity(0.4))
+            .foregroundStyle(.white)
+            .background(enabled ? (color ?? MD3.primary) : MD3.onSurfaceVariant.opacity(0.4))
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -297,22 +357,26 @@ struct MDTopAppBar: View {
     var showsBack: Bool = false
     var onBack: (() -> Void)?
     var trailing: AnyView?
+    /// 自定义导航栏底色（如首页柔和藏青）；nil 时用主题背景
+    var barColor: Color? = nil
+    /// 自定义标题/副标题/返回箭头前景色（藏青底上用白色）
+    var barForeground: Color? = nil
 
     var body: some View {
         HStack(spacing: 8) {
             if showsBack {
-                MDIconButton(icon: "chevron.left", tint: MD3.onSurface) {
+                MDIconButton(icon: "chevron.left", tint: barForeground ?? MD3.onSurface) {
                     onBack?()
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(MD3.onSurface)
+                    .foregroundStyle(barForeground ?? MD3.onSurface)
                 if let subtitle = subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(.system(size: 12))
-                        .foregroundStyle(MD3.onSurfaceVariant)
+                        .foregroundStyle(barForeground?.opacity(0.8) ?? MD3.onSurfaceVariant)
                         .lineLimit(1)
                 }
             }
@@ -322,7 +386,7 @@ struct MDTopAppBar: View {
         .padding(.horizontal, showsBack ? 8 : 20)
         .padding(.top, 8)
         .padding(.bottom, 10)
-        .background(MD3.background)
+        .background(barColor ?? MD3.background)
     }
 }
 
@@ -331,6 +395,8 @@ struct MDTopAppBar: View {
 struct MDFab: View {
     let icon: String
     var label: String?
+    /// 自定义底色（如文件页上传暖橙）；nil 时用主题 primaryContainer
+    var color: Color? = nil
     let action: () -> Void
 
     var body: some View {
@@ -341,12 +407,12 @@ struct MDFab: View {
                     Text(label).font(.system(size: 15, weight: .semibold))
                 }
             }
-            .foregroundStyle(MD3.onPrimaryContainer)
+            .foregroundStyle(.white)
             .padding(.horizontal, label == nil ? 18 : 20)
             .frame(height: 56)
-            .background(MD3.primaryContainer)
+            .background(color ?? MD3.primaryContainer)
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .shadow(color: Color.black.opacity(0.16), radius: 10, x: 0, y: 4)
+            .shadow(color: (color ?? MD3.primaryContainer).opacity(0.30), radius: 10, x: 0, y: 4)
         }
         .buttonStyle(.plain)
     }
@@ -379,12 +445,25 @@ struct MDEmptyState: View {
     let icon: String
     let title: String
     var detail: String?
+    /// 空状态图标描边色（浅彩色）；nil 时用默认灰色无描边
+    var accent: Color? = nil
 
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: icon)
-                .font(.system(size: 40, weight: .light))
-                .foregroundStyle(MD3.onSurfaceVariant.opacity(0.6))
+            ZStack {
+                if let accent = accent {
+                    Circle()
+                        .stroke(accent.opacity(0.55), lineWidth: 1.5)
+                        .frame(width: 72, height: 72)
+                    Circle()
+                        .fill(accent.opacity(0.10))
+                        .frame(width: 72, height: 72)
+                }
+                Image(systemName: icon)
+                    .font(.system(size: 40, weight: .light))
+                    .foregroundStyle(accent ?? MD3.onSurfaceVariant.opacity(0.6))
+            }
+            .frame(height: 76)
             Text(title)
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(MD3.onSurfaceVariant)
@@ -409,7 +488,11 @@ struct MDTextField: View {
     var secure: Bool = false
     var keyboard: UIKeyboardType = .default
     var submitLabel: SubmitLabel = .done
+    /// 聚焦时边框颜色（如登录页用户名浅蓝、密码浅绿）；nil 时用当前主题主色
+    var focusTint: Color? = nil
     var onSubmit: (() -> Void)?
+
+    @FocusState private var focused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -420,7 +503,7 @@ struct MDTextField: View {
                 if let icon = icon {
                     Image(systemName: icon)
                         .font(.system(size: 16))
-                        .foregroundStyle(MD3.onSurfaceVariant)
+                        .foregroundStyle(focused ? (focusTint ?? MD3.primary) : MD3.onSurfaceVariant)
                 }
                 Group {
                     if secure {
@@ -435,6 +518,7 @@ struct MDTextField: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled(true)
                 .submitLabel(submitLabel)
+                .focused($focused)
                 .onSubmit { onSubmit?() }
             }
             .padding(.horizontal, 14)
@@ -443,8 +527,10 @@ struct MDTextField: View {
             .clipShape(RoundedRectangle(cornerRadius: MD3.radiusMedium, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: MD3.radiusMedium, style: .continuous)
-                    .stroke(MD3.outlineVariant, lineWidth: 1)
+                    .stroke(focused ? (focusTint ?? MD3.primary) : MD3.outlineVariant,
+                            lineWidth: focused ? 1.6 : 1)
             )
+            .animation(.easeOut(duration: 0.15), value: focused)
         }
     }
 }
@@ -478,25 +564,9 @@ final class ToastCentre: ObservableObject {
 /// 与应用品牌一致的提示条，替代原先的系统黑色 Toast。
 /// 背景用当前主题主色、文字与图标用 onPrimary，深浅色自动适配；
 /// 圆角、柔光阴影与全局 MD3 组件（主按钮、Chip）保持同一套规范。
-/// 特例：极致黑主题下，提示条改用原「极简白」配色（浅灰白底 + 深色字），
-/// 在纯黑界面上形成清晰对比；该配色仅用于提示条，不作为可选主题。
 struct MDToast: View {
     let message: String
     var icon: String = "info.circle.fill"
-
-    /// 极致黑主题下提示条背景：极简白浅灰白（深模式下转深灰，保证文字对比度）。
-    private var toastBackground: Color {
-        ThemeStore.shared.current == .ultimateBlack
-            ? Color.adaptive(light: 0xE4E7EC, dark: 0x5A5F68)
-            : MD3.primary
-    }
-
-    /// 极致黑主题下提示条前景：极简白深色字。
-    private var toastForeground: Color {
-        ThemeStore.shared.current == .ultimateBlack
-            ? Color.adaptive(light: 0x2B2F36, dark: 0x1C1E22)
-            : MD3.onPrimary
-    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
@@ -509,14 +579,14 @@ struct MDToast: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .foregroundStyle(toastForeground)
+        .foregroundStyle(MD3.onPrimary)
         .padding(.horizontal, 18)
         .padding(.vertical, 13)
         .background(
             RoundedRectangle(cornerRadius: MD3.radiusLarge, style: .continuous)
-                .fill(toastBackground)
+                .fill(MD3.primary)
         )
-        .shadow(color: toastBackground.opacity(0.30), radius: 14, x: 0, y: 6)
+        .shadow(color: MD3.primary.opacity(0.30), radius: 14, x: 0, y: 6)
         .padding(.horizontal, 28)
     }
 }
