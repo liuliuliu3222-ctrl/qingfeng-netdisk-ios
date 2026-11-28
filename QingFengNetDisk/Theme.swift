@@ -215,6 +215,8 @@ enum AppPalette {
     static let brandPurpleDeep = Color(hex: 0x8E6FD6)
     // 极浅灰（列表分隔线）
     static let hairline = Color.adaptive(light: 0xF0F2F4, dark: 0x2C3238)
+    // 次要按钮浅灰底（我的页功能入口 / 设置页缓存类按钮）：配对应功能色小色标
+    static let subtleButtonBg = Color.adaptive(light: 0xF0F2F4, dark: 0x2C3238)
     // 浅色弱化（底部服务器信息）
     static let mutedInfo = Color.adaptive(light: 0xAEB6BE, dark: 0x6E767F)
 

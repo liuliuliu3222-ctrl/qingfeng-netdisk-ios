@@ -230,24 +230,25 @@ struct MineView: View {
     private var entryCard: some View {
         MDCard(padding: 0) {
             VStack(spacing: 0) {
+                // 次要按钮统一浅灰底 + 对应功能色小色标（退出登录仍保持红色警示）
                 let allFiles = AppPalette.fileTint("image")
                 let trash = AppPalette.fileTint("zip")
                 let theme = AppPalette.fileTint("audio")
                 let settings = AppPalette.fileTint("doc")
                 MDRow(icon: "folder",
-                      iconTint: allFiles.foreground, iconBackground: allFiles.background,
+                      iconTint: allFiles.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "全部文件") { switchToFiles() }
                 Divider().overlay(AppPalette.hairline)
                 MDRow(icon: "trash",
-                      iconTint: trash.foreground, iconBackground: trash.background,
+                      iconTint: trash.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "回收站") { showTrash = true }
                 Divider().overlay(AppPalette.hairline)
                 MDRow(icon: "paintbrush",
-                      iconTint: theme.foreground, iconBackground: theme.background,
+                      iconTint: theme.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "主题") { showTheme = true }
                 Divider().overlay(AppPalette.hairline)
                 MDRow(icon: "gearshape",
-                      iconTint: settings.foreground, iconBackground: settings.background,
+                      iconTint: settings.foreground, iconBackground: AppPalette.subtleButtonBg,
                       title: "设置") { showSettings = true }
             }
         }

@@ -92,7 +92,7 @@ struct SettingsView: View {
 
                     MDCard(padding: 0) {
                         VStack(spacing: 0) {
-                            let cacheBg = Color.adaptive(light: 0xF0F2F4, dark: 0x2C3238)
+                            let cacheBg = AppPalette.subtleButtonBg
                             MDRow(icon: "trash.slash",
                                   iconTint: AppPalette.fileTint("doc").foreground,
                                   iconBackground: cacheBg,
